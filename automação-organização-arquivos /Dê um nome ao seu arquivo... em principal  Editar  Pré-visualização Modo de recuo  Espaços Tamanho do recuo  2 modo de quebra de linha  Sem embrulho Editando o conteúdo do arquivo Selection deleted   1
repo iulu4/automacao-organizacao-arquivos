@@ -1,0 +1,25 @@
+import os
+import shutil
+
+caminho_downloads = os.path.expanduser("~/Downloads")
+
+# Mapeamento de extensões para suas respectivas pastas
+extensoes = {
+    ".pdf": "Documentos_PDF",
+    ".xlsx": "Planilhas_Excel",
+    ".png": "Imagens",
+    ".jpg": "Imagens"
+}
+
+for arquivo in os.listdir(caminho_downloads):
+    nome, extensao = os.path.splitext(arquivo)
+    if extensao.lower() in extensoes:
+        pasta_destino = os.path.join(caminho_downloads, extensoes[extensao.lower()])
+        
+        # Criar a pasta se ela não existir
+        os.makedirs(pasta_destino, exist_ok=True)
+        
+        # Mover o arquivo
+        shutil.move(os.path.join(caminho_downloads, arquivo), os.path.join(pasta_destino, arquivo))
+
+print("Pasta de Downloads organizada com sucesso!")
